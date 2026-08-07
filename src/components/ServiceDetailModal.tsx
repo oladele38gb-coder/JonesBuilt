@@ -1,0 +1,134 @@
+import React, { useState } from 'react';
+import { X, Check, ArrowRight, Phone } from 'lucide-react';
+import { SERVICES } from '../data/content';
+
+interface ServiceDetailModalProps {
+  selectedCategory: 'fix' | 'pergolas' | 'cladding' | 'decks' | 'maintenance' | null;
+  onClose: () => void;
+  onOpenConsultation: () => void;
+}
+
+export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
+  selectedCategory,
+  onClose,
+  onOpenConsultation,
+}) => {
+  const [activeTab, setActiveTab] = useState<'fix' | 'pergolas' | 'cladding' | 'decks' | 'maintenance'>(
+    selectedCategory || 'fix'
+  );
+
+  if (!selectedCategory) return null;
+
+  const currentService = SERVICES.find((s) => s.category === activeTab);
+
+  if (!currentService) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xs animate-in fade-in overflow-y-auto">
+      <div
+        className="bg-white text-zinc-900 w-full max-w-4xl max-h-[90vh] rounded-[32px] p-6 sm:p-8 relative shadow-2xl flex flex-col my-auto overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header Section */}
+        <div className="flex items-center justify-between pb-4 border-b border-zinc-200">
+          <div>
+            <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
+              Service Specifications
+            </span>
+            <h3 className="text-2xl font-bold text-zinc-900">
+              JonesBuilt Construction
+            </h3>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-zinc-400 hover:text-zinc-900 p-2 rounded-full hover:bg-zinc-100 transition-colors cursor-pointer"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Tabs for Category Switching */}
+        <div className="flex items-center gap-1.5 py-4 border-b border-zinc-100 overflow-x-auto scrollbar-none">
+          {SERVICES.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => setActiveTab(s.category)}
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                activeTab === s.category
+                  ? 'bg-zinc-900 text-white shadow-sm'
+                  : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200/80'
+              }`}
+            >
+              {s.title.split(' ')[0] + ' ' + (s.title.split(' ')[1] || '')}
+            </button>
+          ))}
+        </div>
+
+        {/* Content Layout */}
+        <div className="overflow-y-auto py-6 flex-1 pr-1 custom-scrollbar space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+            
+            {/* Left side Image */}
+            <div className="md:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] bg-zinc-100 shadow-inner">
+              <img
+                src={`/${currentService.category}.jpg`}
+                onError={(e) => {
+                  e.currentTarget.src = currentService.image;
+                }}
+                alt={currentService.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Right side Copy Details */}
+            <div className="md:col-span-7 space-y-5">
+              <h4 className="text-2xl font-extrabold text-zinc-900 leading-tight">
+                {currentService.title}
+              </h4>
+              
+              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
+                {currentService.longDescription}
+              </p>
+
+              {/* Scope & Capabilities Checklist */}
+              <div className="space-y-3 pt-2">
+                <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  Key Inclusions & Standards
+                </h5>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {currentService.features.map((feat, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-700">
+                      <div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Check className="w-3 h-3" />
+                      </div>
+                      <span className="font-medium">{feat}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* Footer Actions */}
+        <div className="pt-4 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-zinc-500 max-w-md text-center sm:text-left">
+            All work is certified to meet Australian building standards and complies with South Australian local regulations.
+          </p>
+          <button
+            onClick={() => {
+              onClose();
+              onOpenConsultation();
+            }}
+            className="w-full sm:w-auto bg-zinc-900 text-white text-xs font-bold px-6 py-3 rounded-full hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+          >
+            <Phone className="w-3.5 h-3.5" />
+            <span>Request Quote / Consultation</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
