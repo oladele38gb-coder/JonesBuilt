@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, Mail } from 'lucide-react';
+import { CONTACT, mailHref } from '../data/contact';
+import { AnimatePresence, m } from 'motion/react';
 
-interface HeaderProps {
-  onOpenConsultation: () => void;
-}
-
-export const Header: React.FC<HeaderProps> = ({ onOpenConsultation }) => {
+export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
 
@@ -74,18 +72,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenConsultation }) => {
         {/* Right Actions: Phone Consultation Button */}
         <div className="hidden md:flex items-center gap-4">
           <a
-            href="tel:+61498975768"
+            href={mailHref()}
             className="flex items-center gap-2 text-zinc-800 text-xs font-semibold px-4 py-2.5 rounded-full border border-zinc-200 hover:border-zinc-400 hover:bg-zinc-100 transition-all cursor-pointer"
           >
-            <Phone className="w-3.5 h-3.5" />
-            <span>+61 498 975 768</span>
+            <Mail className="w-3.5 h-3.5" />
+            <span>Email Us</span>
           </a>
-          <button
-            onClick={onOpenConsultation}
+          <a
+            href={CONTACT.phoneHref}
             className="flex items-center gap-2 bg-zinc-900 text-white text-xs font-medium px-4 py-2.5 rounded-full hover:bg-zinc-800 active:scale-98 transition-all cursor-pointer shadow-xs"
           >
-            <span>Enquire Now</span>
-          </button>
+            <Phone className="w-3.5 h-3.5" />
+            <span>{CONTACT.phoneDisplay}</span>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -93,7 +92,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenConsultation }) => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 text-zinc-800 hover:bg-zinc-200/60 rounded-lg transition-colors"
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -101,8 +101,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenConsultation }) => {
       </div>
 
       {/* Mobile Drawer Menu */}
+      <AnimatePresence>
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-200 bg-[#f5f5f7] px-4 pt-4 pb-6 space-y-4 shadow-lg animate-in fade-in slide-in-from-top-2">
+        <m.div
+          key="mobile-menu"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="md:hidden overflow-hidden border-t border-zinc-200 bg-[#f5f5f7] shadow-lg"
+        >
+        <div className="px-4 pt-4 pb-6 space-y-4">
           <nav className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <a
@@ -117,24 +126,24 @@ export const Header: React.FC<HeaderProps> = ({ onOpenConsultation }) => {
           </nav>
           <div className="pt-2 border-t border-zinc-200 space-y-2">
             <a
-              href="tel:+61498975768"
-              className="w-full flex items-center justify-center gap-2 text-zinc-800 border border-zinc-300 text-sm font-medium py-3 rounded-full hover:bg-zinc-100 transition-colors"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Call +61 498 975 768</span>
-            </a>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenConsultation();
-              }}
+              href={CONTACT.phoneHref}
               className="w-full flex items-center justify-center gap-2 bg-zinc-900 text-white text-sm font-medium py-3 rounded-full hover:bg-zinc-800 transition-colors"
             >
-              <span>Get in Touch</span>
-            </button>
+              <Phone className="w-4 h-4" />
+              <span>Call {CONTACT.phoneDisplay}</span>
+            </a>
+            <a
+              href={mailHref()}
+              className="w-full flex items-center justify-center gap-2 text-zinc-800 border border-zinc-300 text-sm font-medium py-3 rounded-full hover:bg-zinc-100 transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Email Us</span>
+            </a>
           </div>
         </div>
+        </m.div>
       )}
+      </AnimatePresence>
     </header>
   );
 };

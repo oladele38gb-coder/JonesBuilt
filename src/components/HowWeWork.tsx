@@ -1,12 +1,11 @@
 import React from 'react';
 import { MessageSquare, ClipboardCheck, Calculator, Hammer, HardHat } from 'lucide-react';
+import { m } from 'motion/react';
+import { Reveal, fadeUp, stagger, inView } from './motion';
 import { WORK_STEPS, IMAGES } from '../data/content';
+import { CONTACT } from '../data/contact';
 
-interface HowWeWorkProps {
-  onOpenConsultation: () => void;
-}
-
-export const HowWeWork: React.FC<HowWeWorkProps> = ({ onOpenConsultation }) => {
+export const HowWeWork: React.FC = () => {
   const getStepIcon = (icon: string) => {
     switch (icon) {
       case 'chat':
@@ -28,7 +27,7 @@ export const HowWeWork: React.FC<HowWeWorkProps> = ({ onOpenConsultation }) => {
     <section id="how-we-work" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       
       {/* Section Header */}
-      <div className="mb-12 max-w-2xl">
+      <Reveal className="mb-12 max-w-2xl">
         <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest block mb-1">
           Our Framework
         </span>
@@ -38,13 +37,13 @@ export const HowWeWork: React.FC<HowWeWorkProps> = ({ onOpenConsultation }) => {
         <p className="text-base sm:text-lg text-zinc-500 font-normal mt-3">
           We have made the process of working with us as straightforward and transparent as possible
         </p>
-      </div>
+      </Reveal>
 
       {/* Main Content Grid: Image on Left, Steps List on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         
         {/* Left Column Image Container */}
-        <div className="lg:col-span-5 relative group">
+        <Reveal className="lg:col-span-5 relative group">
           <div className="relative aspect-[3/4] sm:aspect-[4/5] lg:aspect-[3/4.2] rounded-[28px] overflow-hidden bg-zinc-800 shadow-md">
             <img
               src="/about-banner.jpg"
@@ -56,19 +55,19 @@ export const HowWeWork: React.FC<HowWeWorkProps> = ({ onOpenConsultation }) => {
             />
             
             {/* Floating Badge Pill */}
-            <button
-              onClick={onOpenConsultation}
+            <a
+              href={CONTACT.phoneHref}
               className="absolute top-6 right-6 bg-zinc-900/90 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full backdrop-blur-md shadow-md transition-all cursor-pointer hover:scale-105 active:scale-98"
             >
-              Get Free Estimate
-            </button>
+              Call for a Free Estimate
+            </a>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right Column Step-by-Step List */}
-        <div className="lg:col-span-7 divide-y divide-zinc-200">
+        <m.div initial="hidden" whileInView="show" viewport={inView} variants={stagger(0.1)} className="lg:col-span-7 divide-y divide-zinc-200">
           {WORK_STEPS.map((step, idx) => (
-            <div
+            <m.div variants={fadeUp}
               key={step.id}
               className="py-6 first:pt-0 last:pb-0 flex items-start gap-5 sm:gap-6 group hover:bg-zinc-100/50 p-3 rounded-xl transition-colors"
             >
@@ -89,9 +88,9 @@ export const HowWeWork: React.FC<HowWeWorkProps> = ({ onOpenConsultation }) => {
                   {step.description}
                 </p>
               </div>
-            </div>
+            </m.div>
           ))}
-        </div>
+        </m.div>
 
       </div>
 

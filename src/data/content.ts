@@ -117,7 +117,6 @@ export const REVIEWS: ReviewItem[] = [
     role: 'Homeowner',
     rating: 5,
     text: 'JonesBuilt built a custom timber deck and pergola for our Norwood backyard. Luke and his team were direct, highly professional, and did not cut corners. The framing is rock solid and the finish is immaculate. Highly recommended in Adelaide.',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
   },
   {
     id: 'rev-2',
@@ -126,7 +125,6 @@ export const REVIEWS: ReviewItem[] = [
     role: 'Project Lead',
     rating: 5,
     text: 'Outstanding structural carpentry work. We contracted JonesBuilt for first-fix framing and external cladding on a modern duplex project in Glenelg. Their compliance with engineering layouts and focus on site safety was exemplary.',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop',
   },
   {
     id: 'rev-3',
@@ -135,6 +133,5 @@ export const REVIEWS: ReviewItem[] = [
     role: 'Builder & Developer',
     rating: 5,
     text: 'We regularly use Luke and the JonesBuilt crew for structural maintenance and cladding work across our residential portfolio. They provide honest pricing, clean handovers, and reliable craftsmanship.',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop',
   },
 ];

@@ -1,1 +1,6 @@
-{"name":"JonesBuilt","description":"Commercial Real Estate agency platform providing turnkey property selection, office spaces, warehouse spaces, and land plots.","requestFramePermissions":[],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}
+{
+  "name": "JonesBuilt",
+  "description": "Commercial Real Estate agency platform providing turnkey property selection, office spaces, warehouse spaces, and land plots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
