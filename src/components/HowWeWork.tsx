@@ -59,7 +59,7 @@ export const HowWeWork: React.FC = () => {
               href={CONTACT.phoneHref}
               className="absolute top-6 right-6 bg-zinc-900/90 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full backdrop-blur-md shadow-md transition-all cursor-pointer hover:scale-105 active:scale-98"
             >
-              Call for a Free Estimate
+              Call for an Estimate
             </a>
           </div>
         </Reveal>

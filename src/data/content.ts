@@ -51,7 +51,7 @@ export const WORK_STEPS: StepItem[] = [
     id: 4,
     icon: 'document',
     title: 'Construction & Quality Monitoring',
-    description: 'Our certified builders carry out the structural work under strict engineering standards, maintaining a safety-first culture and regular inspections.',
+    description: 'Our builders carry out the structural work under strict engineering standards, maintaining a safety-first culture and regular inspections.',
   },
   {
     id: 5,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { LOGO_PARTNERS, IMAGES } from '../data/content';
+import { BUSINESS } from '../data/business';
 import { Shield, Sun, Layers, Sparkles, Zap, Waves, Award, CheckCircle } from 'lucide-react';
 import { m } from 'motion/react';
 import { Reveal, fadeUp, stagger, inView } from './motion';
@@ -24,26 +25,25 @@ export const AboutUs: React.FC = () => {
     }
   };
 
-  // Based on what's stated elsewhere on the site (Luke's bio and licence).
-  // Confirm the project count with Luke.
+  // Only facts Luke has confirmed (see src/data/business.ts) are shown.
   const stats = [
-    {
-      value: '15+',
+    BUSINESS.yearsExperience && {
+      value: `${BUSINESS.yearsExperience}+`,
       label: 'Years of Hands-On Carpentry & Construction',
     },
-    {
-      value: '100+',
+    BUSINESS.projectsCompleted && {
+      value: `${BUSINESS.projectsCompleted}+`,
       label: 'Projects Completed Across Adelaide',
     },
-    {
+    BUSINESS.licenceNumber && {
       value: 'Licensed',
-      label: 'SA Builder, BLD 309482',
+      label: `SA Builder, ${BUSINESS.licenceNumber}`,
     },
-    {
+    BUSINESS.hiaMember && {
       value: 'HIA',
       label: 'Housing Industry Association Member',
     },
-  ]
+  ].filter((stat): stat is { value: string; label: string } => Boolean(stat));
 
   return (
     <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20 space-y-20">
@@ -52,7 +52,7 @@ export const AboutUs: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
         {/* About Description */}
-        <Reveal className="lg:col-span-6 space-y-6">
+        <Reveal className={`${stats.length ? 'lg:col-span-6' : 'lg:col-span-12 max-w-3xl'} space-y-6`}>
           <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest block">
             Who We Are
           </span>
@@ -73,6 +73,7 @@ export const AboutUs: React.FC = () => {
         </Reveal>
 
         {/* Stats Grid 2x2 */}
+        {stats.length > 0 && (
         <m.div initial="hidden" whileInView="show" viewport={inView} variants={stagger(0.1)} className="lg:col-span-6 grid grid-cols-2 gap-8 sm:gap-10 pt-2 lg:pt-8">
           {stats.map((stat, idx) => (
             <m.div variants={fadeUp} key={idx} className="space-y-1.5 border-l-2 border-zinc-950 pl-4 sm:pl-6">
@@ -85,6 +86,7 @@ export const AboutUs: React.FC = () => {
             </m.div>
           ))}
         </m.div>
+        )}
       </div>
 
       {/* Founder / Management Section */}
@@ -117,16 +119,22 @@ export const AboutUs: React.FC = () => {
               </p>
             </div>
             <p className="text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
-              Luke Jones founded JonesBuilt with a clear vision: to establish Adelaide's most reliable and quality-focused construction team. With over 15 years of hands-on experience in carpentry and structural construction, Luke manages project scheduling, engineering compliance, and client partnerships, ensuring every build is executed to the highest standards. Under his guidance, the team takes pride in honest workmanship, straightforward communication, and a safety-first construction culture on every job site.
+              {`Luke Jones founded JonesBuilt with a clear vision: to establish Adelaide's most reliable and quality-focused construction team. With ${BUSINESS.yearsExperience ? `over ${BUSINESS.yearsExperience} years of` : 'years of'} hands-on experience in carpentry and structural construction, Luke manages project scheduling, engineering compliance, and client partnerships, ensuring every build is executed to the highest standards. Under his guidance, the team takes pride in honest workmanship, straightforward communication, and a safety-first construction culture on every job site.`}
             </p>
-            <div className="flex flex-wrap gap-4 text-xs font-semibold text-zinc-700 pt-2">
-              <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-full">
-                <Award className="w-4 h-4 text-zinc-900" /> Licensed Builder (BLD 309482)
-              </span>
-              <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-full">
-                <CheckCircle className="w-4 h-4 text-zinc-900" /> HIA Member
-              </span>
-            </div>
+            {(BUSINESS.licenceNumber || BUSINESS.hiaMember) && (
+              <div className="flex flex-wrap gap-4 text-xs font-semibold text-zinc-700 pt-2">
+                {BUSINESS.licenceNumber && (
+                  <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-full">
+                    <Award className="w-4 h-4 text-zinc-900" /> Licensed Builder ({BUSINESS.licenceNumber})
+                  </span>
+                )}
+                {BUSINESS.hiaMember && (
+                  <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-full">
+                    <CheckCircle className="w-4 h-4 text-zinc-900" /> HIA Member
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -92,7 +92,7 @@ export const Contacts: React.FC = () => {
           <div className="lg:col-span-7 bg-zinc-900/90 border border-zinc-800 p-6 sm:p-10 rounded-2xl flex flex-col justify-center gap-8">
             <div className="space-y-3">
               <h3 className="text-2xl sm:text-3xl font-bold text-white">
-                Get a free quote
+                Get a quote
               </h3>
               <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-md">
                 Give Luke a call or send an email with a few details about your project (what you need, the suburb, and rough timing) and he'll get back to you.

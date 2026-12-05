@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CONTACT, mailHref } from '../data/contact';
+import { BUSINESS } from '../data/business';
 
 export const Footer: React.FC = () => {
   const [logoError, setLogoError] = useState(false);
@@ -26,7 +27,11 @@ export const Footer: React.FC = () => {
             />
           )}
           <span className="font-bold text-zinc-900 tracking-tight">JonesBuilt</span>
-          <span className="text-xs">© 2026 Jonesbuilt Ltd. All Rights Reserved</span>
+          <span className="text-xs">
+            © {new Date().getFullYear()} {BUSINESS.legalName || 'JonesBuilt'}
+            {BUSINESS.abn && ` · ABN ${BUSINESS.abn}`}
+            {BUSINESS.licenceNumber && ` · Builder Licence ${BUSINESS.licenceNumber}`}
+          </span>
         </div>
 
         {/* Links */}
