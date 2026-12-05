@@ -1,5 +1,7 @@
 import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { m } from 'motion/react';
+import { Reveal, fadeUp, stagger, inView } from './motion';
 import { SERVICES } from '../data/content';
 
 interface ServiceCatalogProps {
@@ -23,7 +25,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({ onSelectCategory
     <section id="services" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-6">
+      <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-6">
         <div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 tracking-tight">
             Our Construction Services
@@ -50,16 +52,16 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({ onSelectCategory
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
-      </div>
+      </Reveal>
 
       {/* Services Grid / Scrollable on mobile */}
-      <div
+      <m.div initial="hidden" whileInView="show" viewport={inView} variants={stagger(0.1)}
         ref={scrollContainerRef}
         className="flex lg:grid lg:grid-cols-3 gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 lg:pb-0"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {SERVICES.map((service) => (
-          <div
+          <m.div variants={fadeUp}
             key={service.id}
             onClick={() => onSelectCategory(service.category)}
             onKeyDown={(e) => {
@@ -71,7 +73,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({ onSelectCategory
             role="button"
             tabIndex={0}
             aria-label={`View details: ${service.title}`}
-            className="flex-shrink-0 w-[280px] sm:w-[340px] lg:w-auto snap-start group cursor-pointer bg-white border border-zinc-200/80 rounded-[28px] overflow-hidden p-3 shadow-xs hover:shadow-lg transition-all duration-300"
+            className="flex-shrink-0 w-[280px] sm:w-[340px] lg:w-auto snap-start group cursor-pointer bg-white border border-zinc-200/80 rounded-[28px] overflow-hidden p-3 shadow-xs hover:shadow-lg transition-shadow duration-300"
           >
             {/* Card Image Container */}
             <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden bg-zinc-100 mb-4">
@@ -118,9 +120,9 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({ onSelectCategory
                 )}
               </div>
             </div>
-          </div>
+          </m.div>
         ))}
-      </div>
+      </m.div>
 
     </section>
   );

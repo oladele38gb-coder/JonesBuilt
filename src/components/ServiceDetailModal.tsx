@@ -3,6 +3,7 @@ import { X, Check, Phone, Mail } from 'lucide-react';
 import { SERVICES } from '../data/content';
 import { CONTACT, mailHref } from '../data/contact';
 import { ServiceItem } from '../types';
+import { AnimatePresence, m } from 'motion/react';
 
 type Category = ServiceItem['category'];
 
@@ -41,11 +42,19 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   if (!currentService) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xs animate-in fade-in overflow-y-auto"
+    <m.div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xs overflow-y-auto"
       onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
     >
-      <div
+      <m.div
+        initial={{ opacity: 0, y: 32, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 16, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         role="dialog"
         aria-modal="true"
         aria-labelledby="service-modal-title"
@@ -93,7 +102,15 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
         {/* Content Layout */}
         <div className="overflow-y-auto py-6 flex-1 pr-1 custom-scrollbar space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={activeTab}
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -12 }}
+            transition={{ duration: 0.2 }}
+            className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start"
+          >
 
             {/* Left side Image */}
             <div className="md:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] bg-zinc-100 shadow-inner">
@@ -136,7 +153,8 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
               </div>
             </div>
 
-          </div>
+          </m.div>
+          </AnimatePresence>
         </div>
 
         {/* Footer Actions: contact directly by phone or email */}
@@ -161,7 +179,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             </a>
           </div>
         </div>
-      </div>
-    </div>
+      </m.div>
+    </m.div>
   );
 };

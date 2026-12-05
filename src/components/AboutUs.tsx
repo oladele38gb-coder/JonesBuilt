@@ -1,6 +1,8 @@
 import React from 'react';
 import { LOGO_PARTNERS, IMAGES } from '../data/content';
 import { Shield, Sun, Layers, Sparkles, Zap, Waves, Award, CheckCircle } from 'lucide-react';
+import { m } from 'motion/react';
+import { Reveal, fadeUp, stagger, inView } from './motion';
 
 export const AboutUs: React.FC = () => {
   const getLogoIcon = (iconName: string) => {
@@ -22,24 +24,26 @@ export const AboutUs: React.FC = () => {
     }
   };
 
+  // Based on what's stated elsewhere on the site (Luke's bio and licence).
+  // Confirm the project count with Luke.
   const stats = [
     {
-      value: '5+',
-      label: 'Years of Professional Experience',
+      value: '15+',
+      label: 'Years of Hands-On Carpentry & Construction',
     },
     {
       value: '100+',
-      label: 'Completed Projects',
+      label: 'Projects Completed Across Adelaide',
     },
     {
-      value: '98%',
-      label: 'Client Satisfaction Rate',
+      value: 'Licensed',
+      label: 'SA Builder, BLD 309482',
     },
     {
-      value: '100%',
-      label: 'Certified Engineers & Skilled Craftsmen',
+      value: 'HIA',
+      label: 'Housing Industry Association Member',
     },
-  ];
+  ]
 
   return (
     <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20 space-y-20">
@@ -48,7 +52,7 @@ export const AboutUs: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
         {/* About Description */}
-        <div className="lg:col-span-6 space-y-6">
+        <Reveal className="lg:col-span-6 space-y-6">
           <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest block">
             Who We Are
           </span>
@@ -66,21 +70,21 @@ export const AboutUs: React.FC = () => {
               To provide efficient, cost-effective, and high-quality construction solutions while maintaining transparency, professionalism, and integrity across every project.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         {/* Stats Grid 2x2 */}
-        <div className="lg:col-span-6 grid grid-cols-2 gap-8 sm:gap-10 pt-2 lg:pt-8">
+        <m.div initial="hidden" whileInView="show" viewport={inView} variants={stagger(0.1)} className="lg:col-span-6 grid grid-cols-2 gap-8 sm:gap-10 pt-2 lg:pt-8">
           {stats.map((stat, idx) => (
-            <div key={idx} className="space-y-1.5 border-l-2 border-zinc-950 pl-4 sm:pl-6">
+            <m.div variants={fadeUp} key={idx} className="space-y-1.5 border-l-2 border-zinc-950 pl-4 sm:pl-6">
               <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 tracking-tight">
                 {stat.value}
               </div>
               <div className="text-xs sm:text-sm text-zinc-500 font-medium leading-snug">
                 {stat.label}
               </div>
-            </div>
+            </m.div>
           ))}
-        </div>
+        </m.div>
       </div>
 
       {/* Founder / Management Section */}

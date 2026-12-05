@@ -15,7 +15,6 @@ export interface ReviewItem {
   role: string;
   rating: number;
   text: string;
-  avatar: string;
 }
 
 export interface StepItem {

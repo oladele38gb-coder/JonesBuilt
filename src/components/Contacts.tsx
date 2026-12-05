@@ -1,11 +1,12 @@
 import React from 'react';
 import { Phone, Mail, MapPin, Clock, Instagram } from 'lucide-react';
 import { CONTACT, mailHref } from '../data/contact';
+import { Reveal } from './motion';
 
 export const Contacts: React.FC = () => {
   return (
     <section id="contacts" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
-      <div className="bg-[#1c1e20] text-white rounded-[28px] sm:rounded-[36px] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
+      <Reveal className="bg-[#1c1e20] text-white rounded-[28px] sm:rounded-[36px] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
 
         {/* Background gradient geometry */}
         <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-zinc-800/45 rounded-full blur-3xl pointer-events-none" />
@@ -124,7 +125,7 @@ export const Contacts: React.FC = () => {
           </div>
 
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };

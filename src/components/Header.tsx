@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, Phone, Mail } from 'lucide-react';
 import { CONTACT, mailHref } from '../data/contact';
+import { AnimatePresence, m } from 'motion/react';
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -100,8 +101,17 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Mobile Drawer Menu */}
+      <AnimatePresence>
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-200 bg-[#f5f5f7] px-4 pt-4 pb-6 space-y-4 shadow-lg animate-in fade-in slide-in-from-top-2">
+        <m.div
+          key="mobile-menu"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="md:hidden overflow-hidden border-t border-zinc-200 bg-[#f5f5f7] shadow-lg"
+        >
+        <div className="px-4 pt-4 pb-6 space-y-4">
           <nav className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <a
@@ -131,7 +141,9 @@ export const Header: React.FC = () => {
             </a>
           </div>
         </div>
+        </m.div>
       )}
+      </AnimatePresence>
     </header>
   );
 };
