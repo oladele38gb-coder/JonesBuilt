@@ -1,12 +1,9 @@
 import React from 'react';
 import { MessageSquare, ClipboardCheck, Calculator, Hammer, HardHat } from 'lucide-react';
 import { WORK_STEPS, IMAGES } from '../data/content';
+import { CONTACT } from '../data/contact';
 
-interface HowWeWorkProps {
-  onOpenConsultation: () => void;
-}
-
-export const HowWeWork: React.FC<HowWeWorkProps> = ({ onOpenConsultation }) => {
+export const HowWeWork: React.FC = () => {
   const getStepIcon = (icon: string) => {
     switch (icon) {
       case 'chat':
@@ -56,12 +53,12 @@ export const HowWeWork: React.FC<HowWeWorkProps> = ({ onOpenConsultation }) => {
             />
             
             {/* Floating Badge Pill */}
-            <button
-              onClick={onOpenConsultation}
+            <a
+              href={CONTACT.phoneHref}
               className="absolute top-6 right-6 bg-zinc-900/90 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full backdrop-blur-md shadow-md transition-all cursor-pointer hover:scale-105 active:scale-98"
             >
-              Get Free Estimate
-            </button>
+              Call for a Free Estimate
+            </a>
           </div>
         </div>
 

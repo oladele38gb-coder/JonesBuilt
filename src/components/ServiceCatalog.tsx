@@ -62,6 +62,15 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({ onSelectCategory
           <div
             key={service.id}
             onClick={() => onSelectCategory(service.category)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectCategory(service.category);
+              }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label={`View details: ${service.title}`}
             className="flex-shrink-0 w-[280px] sm:w-[340px] lg:w-auto snap-start group cursor-pointer bg-white border border-zinc-200/80 rounded-[28px] overflow-hidden p-3 shadow-xs hover:shadow-lg transition-all duration-300"
           >
             {/* Card Image Container */}
@@ -72,6 +81,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({ onSelectCategory
                   e.currentTarget.src = service.image;
                 }}
                 alt={service.title}
+                loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

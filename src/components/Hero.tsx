@@ -1,12 +1,9 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { CONTACT, mailHref } from '../data/contact';
 import { IMAGES } from '../data/content';
 
-interface HeroProps {
-  onOpenConsultation: () => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
+export const Hero: React.FC = () => {
   return (
     <section className="pt-4 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="relative bg-[#2e3134] rounded-[28px] sm:rounded-[36px] overflow-hidden text-white min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex flex-col justify-between shadow-xl">
@@ -48,16 +45,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
             </p>
           </div>
 
-          <div className="pt-8 sm:pt-12">
-            <button
-              onClick={onOpenConsultation}
-              className="group inline-flex items-center gap-3 bg-white text-zinc-900 font-semibold px-7 py-3.5 sm:px-8 sm:py-4 rounded-full hover:bg-zinc-100 hover:shadow-lg active:scale-97 transition-all cursor-pointer text-sm sm:text-base"
+          <div className="pt-8 sm:pt-12 flex flex-col sm:flex-row gap-3">
+            <a
+              href={CONTACT.phoneHref}
+              className="group inline-flex justify-center items-center gap-3 bg-white text-zinc-900 font-semibold px-7 py-3.5 sm:px-8 sm:py-4 rounded-full hover:bg-zinc-100 hover:shadow-lg active:scale-97 transition-all cursor-pointer text-sm sm:text-base"
             >
-              <span>Get a Quote</span>
+              <span>Call for a Quote</span>
               <div className="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
-            </button>
+            </a>
+            <a
+              href={mailHref()}
+              className="inline-flex items-center justify-center gap-2 border border-white/40 text-white font-semibold px-7 py-3.5 sm:px-8 sm:py-4 rounded-full hover:bg-white/10 transition-all text-sm sm:text-base"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Email Us</span>
+            </a>
           </div>
         </div>
       </div>

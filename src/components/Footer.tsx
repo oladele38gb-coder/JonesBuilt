@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CONTACT, mailHref } from '../data/contact';
 
 export const Footer: React.FC = () => {
   const [logoError, setLogoError] = useState(false);
@@ -38,8 +39,15 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Social / IG */}
-        <div className="text-xs text-zinc-400 text-center md:text-right">
-          Follow us on Instagram: <a href="https://instagram.com/jonesbuiltsa" target="_blank" rel="noopener noreferrer" className="text-zinc-650 hover:text-black font-semibold transition-colors">@jonesbuiltsa</a>
+        <div className="text-xs text-zinc-500 text-center md:text-right space-y-1">
+          <div>
+            <a href={CONTACT.phoneHref} className="text-zinc-700 hover:text-black font-semibold transition-colors">{CONTACT.phoneDisplay}</a>
+            {' · '}
+            <a href={mailHref()} className="text-zinc-700 hover:text-black font-semibold transition-colors">{CONTACT.email}</a>
+          </div>
+          <div>
+            Follow us on Instagram: <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-700 hover:text-black font-semibold transition-colors">{CONTACT.instagram}</a>
+          </div>
         </div>
       </div>
     </footer>

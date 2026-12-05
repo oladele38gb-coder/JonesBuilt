@@ -116,10 +116,10 @@ export const AboutUs: React.FC = () => {
               Luke Jones founded JonesBuilt with a clear vision: to establish Adelaide's most reliable and quality-focused construction team. With over 15 years of hands-on experience in carpentry and structural construction, Luke manages project scheduling, engineering compliance, and client partnerships, ensuring every build is executed to the highest standards. Under his guidance, the team takes pride in honest workmanship, straightforward communication, and a safety-first construction culture on every job site.
             </p>
             <div className="flex flex-wrap gap-4 text-xs font-semibold text-zinc-700 pt-2">
-              <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-250/60 px-3 py-1.5 rounded-full">
-                <Award className="w-4 h-4 text-zinc-900" /> Licenced Builder Builder (BLD 309482)
+              <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-full">
+                <Award className="w-4 h-4 text-zinc-900" /> Licensed Builder (BLD 309482)
               </span>
-              <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-250/60 px-3 py-1.5 rounded-full">
+              <span className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-full">
                 <CheckCircle className="w-4 h-4 text-zinc-900" /> HIA Member
               </span>
             </div>
